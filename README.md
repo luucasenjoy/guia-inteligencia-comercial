@@ -2,6 +2,12 @@
 
 Case de portfólio de **Lucas Henrique Galvão** sobre priorização e acompanhamento de oportunidades comerciais.
 
+## Tour do GuIA · 1min28s
+
+https://github.com/user-attachments/assets/76ae2161-f6ef-47e0-a9ad-3773a9efa5f8
+
+[Explorar a demonstração interativa](https://luucasenjoy.github.io/guia-inteligencia-comercial/demo.html)
+
 Quando um parceiro recebe um lead, a equipe precisa saber quem dará o próximo passo. Desenvolvi o GuIA a partir de conversas com parceiros e gerentes de negócios para conectar a priorização da carteira à abordagem do cliente e ao registro da interação.
 
 ## Explore o projeto
