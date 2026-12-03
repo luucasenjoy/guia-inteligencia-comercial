@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GuIA · Demonstração comercial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:#173932;font:15px/1.5 Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #e77d32;outline-offset:2px}
+aside{position:fixed;inset:0 auto 0 0;width:246px;background:#103a32;color:#f1f7ec;padding:34px 16px;overflow:auto}.brand{font-size:45px;font-weight:760;line-height:1;letter-spacing:-3px;padding-left:12px}.brand b{color:#bef082}.tagline{color:#c5d6cb;font-size:12px;max-width:190px;margin:12px 12px 32px}nav{display:grid;gap:4px}nav button{text-align:left;border:0;background:none;color:#e4ede7;padding:10px 12px;border-radius:8px;font-size:14px}nav button[aria-current=page]{background:#c9f39c;color:#173932;font-weight:700}main{margin-left:246px;padding:32px clamp(18px,4vw,70px);max-width:1600px}.meta{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd7c9;padding-bottom:16px;color:#496256;font-size:13px}.badge{background:#e1eccf;border-radius:20px;padding:4px 12px;font-weight:650}h1{font-size:clamp(30px,4vw,56px);letter-spacing:-.055em;margin:24px 0 2px;line-height:1.12}h2{font-size:20px;margin:0 0 14px;letter-spacing:-.04em}p{margin:6px 0 16px}.intro{color:#536c60;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:14px;margin:16px 0}.panel,.card{border:1px solid #d2dccf;border-radius:14px;background:#fff;padding:20px;min-width:0}.card{display:grid;gap:12px;text-align:left}.card strong{font-size:clamp(23px,2.5vw,35px);line-height:1.2;letter-spacing:-.055em}.card.primary{background:#154c3d;color:white}.card small{color:inherit;opacity:.8}.action,dialog button{border:1px solid #b5c7b7;background:#fff;border-radius:7px;padding:7px 12px}.actions,.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:12px 0}.filters label,dialog label{display:grid;gap:4px;font-size:13px;color:#476153}input,select,textarea{max-width:100%;border:1px solid #b5c7b7;border-radius:7px;padding:8px;background:white;color:#173932}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:11px 9px;border-bottom:1px solid #e0e7dc}th{font-size:12px;color:#547061}.link{border:0;background:none;color:#126144;padding:0;text-decoration:underline;text-underline-offset:3px}.bar{margin:14px 0}.bar div{display:flex;justify-content:space-between;gap:8px}.track{height:9px;background:#e8eee3;border-radius:6px;margin-top:5px}.fill{height:100%;background:#518763;border-radius:6px}.listrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #dde6d9}.listrow small{display:block;color:#536c60}.prio{color:#91510e;font-weight:650}dialog{width:min(510px,92vw);max-height:88vh;border:0;border-radius:16px;padding:26px;color:inherit}dialog::backdrop{background:#122e26aa}dialog dl{display:grid;grid-template-columns:1fr 1.3fr;gap:7px}dd{margin:0;font-weight:600}textarea{width:100%}details{border-bottom:1px solid #dae3d5;padding:14px 0}summary{cursor:pointer;font-weight:650}.notice{font-size:13px;color:#526b5c}#mobileNav{display:none}
+@media(max-width:780px){aside{position:static;width:100%;padding:16px}.brand{display:inline;font-size:32px}.tagline{display:none}#mobileNav{display:block;float:right;background:transparent;border:1px solid #9caf9c;border-radius:6px;color:white;padding:4px 12px}nav{display:none;margin-top:14px}nav.open{display:grid;grid-template-columns:1fr 1fr}main{margin:0;padding:20px 14px}.grid{gap:8px}.meta{font-size:12px}}
+body{font-family:"Inter","DejaVu Sans",Arial,sans-serif;background:#f7f7f2}aside{position:static;width:100%;background:#103c32;padding:14px 5vw;display:flex;align-items:center;gap:18px;overflow:visible}.brand{font-size:34px;padding:0}.tagline{display:block;max-width:none;margin:0;font-size:12px;color:#dae8d9}#mobileNav{display:block;float:none;margin-left:auto;background:transparent;color:white;border:1px solid #658578;border-radius:7px;padding:6px 16px}nav{display:none}nav.open{display:grid;position:absolute;right:5vw;top:62px;background:#123e33;border-radius:10px;z-index:5;padding:12px;box-shadow:0 10px 26px #1233}main{margin:0 auto;padding:25px 5vw;max-width:1500px}.meta{border:0;padding:0}.badge{background:transparent;padding:0;color:#4c665b}h1{font-size:44px;margin:22px 0 4px}.intro{margin:0 0 24px}.work{display:grid;grid-template-columns:minmax(250px, .7fr) minmax(0,1.65fr);gap:24px;align-items:start}.queue,.decision{border:1px solid #d6dfd2;border-radius:16px;background:white;overflow:hidden}.queue{padding:20px 14px 10px}.queuehead{display:flex;align-items:center;justify-content:space-between;font-size:18px}.queuehead span,.signals span{border-radius:30px;background:#e5edda;padding:3px 9px;font-size:12px}.queue>small,.person small{color:#54685e;font-size:12px}.queueitems{max-height:408px;overflow:auto;margin-top:15px}.person{display:flex;width:100%;align-items:center;text-align:left;border:0;border-top:1px solid #e8ece5;background:white;padding:14px 6px;gap:12px}.person.chosen{background:#e7f1df;border-radius:8px}.person small,.person b{display:block}.avatar{display:grid;place-items:center;background:#d7e4d0;color:#30513c;border-radius:50%;width:37px;height:37px;font-size:12px;font-weight:bold}.person em{font-style:normal;margin-left:auto;font-size:12px;white-space:nowrap}.decisionhead,.brief,.foot,.explain{margin:0 28px}.decisionhead{padding:24px 0 12px}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:bold;color:#456657}.decision h2{font-size:34px;margin:2px 0}.decisionhead p{color:#547061}.brief{border-radius:12px;background:#113e34;color:white;padding:24px}.brief .eyebrow{color:#c5ed9c}.brief h3{font-size:clamp(23px,2.3vw,34px);line-height:1.13;letter-spacing:-.04em;margin:12px 0}.brief p{color:#e0eae4;max-width:65ch}.signals{display:flex;flex-wrap:wrap;gap:7px}.signals span{background:#2b594b;color:white}.foot{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0 14px}.wa{display:inline-block;border:0;text-decoration:none;border-radius:8px;background:#c6eb98;color:#143f2d;font-weight:bold;padding:11px 17px;cursor:pointer}.wa[aria-disabled=true]{opacity:.5}.explain{border:0;padding:5px 0 20px;font-size:13px}.explain p{margin-top:10px}.notice{line-height:1.55}dialog{width:500px;max-width:94vw}dialog h2{font-size:27px;margin:5px 0}dialog label{font-weight:bold;margin:12px 0 5px}dialog input{width:100%}dialog textarea{line-height:1.5}#error{font-size:13px;color:#973b25}#feedback{color:#19573c;font-weight:600}.grid{grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
+@media(max-width:760px){aside{gap:10px}.tagline{display:none}nav.open{grid-template-columns:1fr 1fr;right:8px;max-width:96vw}main{padding:18px 12px}.work{grid-template-columns:1fr;gap:12px}.queueitems{max-height:120px}.decisionhead,.brief,.foot,.explain{margin-left:16px;margin-right:16px}.brief{padding:16px}h1{font-size:34px}.intro{margin-bottom:14px}}
+.brand{order:0}.tagline{order:1}#mobileNav{order:2}.person:focus-visible,.wa:focus-visible{outline-offset:-3px}
+
+@media(min-width:781px){
+aside{position:fixed;display:block;top:0;left:0;bottom:0;width:225px;padding:26px 13px;overflow:auto}.brand{padding:0 10px}.tagline{margin:10px 10px 22px;max-width:180px}#mobileNav{display:none}nav,nav.open{display:grid;position:static;padding:0;gap:2px;background:none;box-shadow:none}nav button{padding:8px 10px;font-size:13px}nav h2{color:#a9c2b4;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:16px 10px 4px}main{margin:0 0 0 225px;padding:25px 32px}.work{grid-template-columns:minmax(230px,.75fr) minmax(0,1.65fr);gap:16px}.decisionhead,.brief,.foot,.explain{margin-left:18px;margin-right:18px}.brief{padding:19px}h1{font-size:40px}}
+@media(max-width:780px){nav h2{display:none}}
+#feedback:empty{display:none}.answer{margin:18px 0;padding:18px;background:#edf4e7;border-radius:10px}.quick{display:flex;flex-wrap:wrap;gap:8px}#askInput{width:min(620px,100%)}.logrow{padding:8px 0;border-bottom:1px solid #e3ebdf}.handoff{margin-top:18px}
+</style></head>
+<body><aside><div class="brand">Gu<b>IA</b></div><button id="mobileNav" aria-expanded="false" aria-controls="nav">Menu ▾</button><p class="tagline">Gestão Unificada de Inteligência Aplicada</p><nav id="nav" aria-label="Navegação principal"></nav></aside><main><div class="meta"><span class="badge">Demonstração · dados fictícios</span><span>Base de 23 out. 2026</span></div><h1 id="title"></h1><p class="intro" id="intro"></p><p id="feedback" role="status"></p><div id="view"></div></main><dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pages={
+ assistant:["Pergunte ao GuIA","Consulte a carteira em linguagem natural e abra os leads da resposta."],
+ workbench:["Mesa de atuação","Escolha uma oportunidade, revise a ação sugerida e prepare o próximo contato."],
+ overview:['Visão geral','Acompanhe as oportunidades dos dois canais e abra um indicador para explorar a carteira.'],
+ tasks:['Checklist do dia','Organize os retornos da carteira por prioridade e tempo sem interação.'],
+ analysis:['Análise comercial','Compare a distribuição e o potencial das oportunidades por regional.'],
+ conversion:['Painel de conversão','Acompanhe o resultado das oportunidades por canal de origem.'],
+ recommendations:['Recomendações do GuIA','Sugestões calculadas a partir do estágio e do tempo sem interação.'],
+ leads:['Central de leads','Consulte a carteira, registre uma interação ou exporte os resultados filtrados.'],
+ partners:['Análise de PVs','Compare o volume, a conversão e o potencial em aberto por ponto de venda.'],
+ support:['Apoio à negociação','Consulte sugestões de conversa para cada momento da negociação.'],
+ management:['Painel gerencial','Acompanhe a carteira e as pendências de cada gerente de negócios.']
+};
+const channels=['Loja do Parceiro','Indica Mais'],stages=['Não abordado','Em atendimento','Proposta enviada','Venda concluída','Venda perdida'];
+const partners=['Ponto Aurora','Ponto Horizonte','Ponto Maré','Ponto Ipê','Ponto Estrela','Ponto Brisa'];
+const managers=['GN Safira','GN Jade','GN Âmbar','GN Coral'],regions=['Regional Norte','Regional Sul','Regional Centro'];
+const names=['Alice','Bento','Cora','Davi','Eva','Felipe','Gael','Helena','Íris','João','Lia','Miguel'];
+const surnames=['do Vale','da Serra','do Prado','da Mata','do Lago','da Vila'];
+const day=86400000,reference=Date.UTC(2026,9,23),date=n=>new Date(reference-n*day).toLocaleDateString('pt-BR',{timeZone:'UTC'});
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:0});
+const pct=(a,b)=>b?(100*a/b).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
+const key='guia.completo.v1';
+let changes={};try{changes=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const rows=Array.from({length:72},(_,i)=>{
+ const id='DEMO-'+String(i+1).padStart(3,'0'),age=3+(i*29)%113;
+ const edit=changes[id]||{},touched=edit.touched===true;
+ return {id,name:names[i%12]+' '+surnames[Math.floor(i/12)],channel:channels[(i+Math.floor(i/3))%2],partner:partners[(i+Math.floor(i/7))%6],gn:managers[(i+Math.floor(i/4))%4],region:regions[(i+Math.floor(i/5))%3],value:35000+((i*17)%61)*5000,age,days:touched?0:(i*7)%Math.min(age+1,42),stage:stages.includes(edit.stage)?edit.stage:stages[[0,1,1,2,0,3,1,4,2,3,0][i%11]],done:edit.done===true,touched}
+});
+const active=r=>stages.indexOf(r.stage)<3;
+const priority=r=>!active(r)?'Encerrada':r.days>=14?'Alta':r.days>=5?'Média':'Baixa';
+const total=a=>a.reduce((v,r)=>v+r.value,0);
+const wins=a=>a.filter(r=>r.stage===stages[3]).length;
+const byUrgency=(a,b)=>b.days-a.days||b.value-a.value;
+function persist(r){changes[r.id]={stage:r.stage,done:r.done,touched:r.touched};try{localStorage.setItem(key,JSON.stringify(changes))}catch{}}
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(v,current)=>'<option '+(v===current?'selected':'')+'>'+escapeHtml(v)+'</option>';
+const select=(id,label,values,current)=>'<label>'+label+'<select id="'+id+'">'+values.map(v=>opt(v,current)).join('')+'</select></label>';
+const action=(label,attr)=>'<button class="action" '+attr+'>'+label+'</button>';
+const panel=(name,body)=>'<section class="panel"><h2>'+name+'</h2>'+body+'</section>';
+const table=(headers,data)=>'<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const leadLink=r=>'<button class="link" data-lead="'+r.id+'">'+r.name+'</button>';
+const detailsTable=a=>a.length?table(['Cliente fictício','Canal','Etapa','Prioridade','Sem interação','Potencial'],a.map(r=>[leadLink(r),r.channel,r.stage,priority(r),r.days+' dias',money(r.value)])):'<p>Nenhuma oportunidade corresponde aos filtros.</p>';
+function bars(labels,a,get){const counts=labels.map(v=>a.filter(r=>get(r)===v).length);return labels.map((v,i)=>'<div class="bar"><div><span>'+v+'</span><strong>'+counts[i]+'</strong></div><div class="track"><div class="fill" style="width:'+100*counts[i]/Math.max(1,...counts)+'%"></div></div></div>').join('')}
+const all='Todos';let page='overview',channel=all,region=all,stage=all,prio=all,query='',gn=all,scope='all';
+const subset=(a,k,v)=>v===all?a:a.filter(r=>r[k]===v);
+const filters={all:()=>true,open:active,high:r=>priority(r)==='Alta',won:r=>r.stage===stages[3]};
+function card(label,value,scopeName,hint){return '<button class="card '+(scopeName==='open'?'primary':'')+'" data-scope="'+scopeName+'"><span>'+label+'</span><strong>'+value+'</strong><small>'+hint+' ↗</small></button>'}
+function overview(){const a=subset(rows,'channel',channel),o=a.filter(active);return '<div class="filters">'+select('channel','Canal',[all,...channels],channel)+'</div><div class="grid">'+card('Leads distribuídos',a.length,'all','Ver carteira')+card('Potencial em aberto',money(total(o)),'open','Ver oportunidades')+card('Prioridade alta',o.filter(filters.high).length,'high','Ver pendências')+card('Vendas concluídas',wins(a),'won','Ver conversões')+'</div><div class="grid">'+panel('Etapa da oportunidade',bars(stages,a,r=>r.stage))+panel('Prioridade em aberto',bars(['Alta','Média','Baixa'],o,priority))+'</div>'}
+function filtered(){return subset(subset(rows,'channel',channel),'stage',stage).filter(filters[scope]).filter(r=>(prio===all||priority(r)===prio)&&[r.id,r.name,r.partner,r.gn].join(' ').toLocaleLowerCase().includes(query.toLocaleLowerCase()))}
+function leadResults(){const a=filtered();$('count').textContent=a.length+(scope==='open'?' oportunidades em aberto':' oportunidades');$('results').innerHTML=detailsTable(a)}
+function central(){return '<div class="filters"><label>Buscar por nome, ID, PV ou GN<input type="search" id="query" value="'+escapeHtml(query)+'"></label>'+select('channel','Canal',[all,...channels],channel)+select('stage','Etapa',[all,...stages],stage)+select('prio','Prioridade',[all,'Alta','Média','Baixa','Encerrada'],prio)+action('Limpar filtros','id="clear"')+'</div><div class="panel"><div class="meta"><strong id="count"></strong>'+action('Exportar CSV','id="export"')+'</div><div id="results"></div></div>'}
+const suggestion=r=>recommend(r).title;
+function taskList(){const a=subset(rows.filter(active),'gn',gn).sort(byUrgency).slice(0,10);return '<div class="filters">'+select('gn','Gerente de negócios',[all,...managers],gn)+'</div>'+panel('Contatos prioritários · '+a.filter(r=>r.done).length+' de '+a.length+' tratados',a.map(r=>'<div class="listrow"><div>'+leadLink(r)+'<small>'+r.gn+' · '+r.days+' dias sem interação</small></div><label><input type="checkbox" data-done="'+r.id+'" '+(r.done?'checked':'')+'> Tratado</label></div>').join(''))}
+function analysis(){const a=subset(rows,'region',region);return '<div class="filters">'+select('region','Regional',[all,...regions],region)+'</div><div class="grid">'+panel('Leads por gerente',bars(managers,a,r=>r.gn))+panel('Leads por ponto de venda',bars(partners,a,r=>r.partner))+'</div>'+panel('Potencial por regional',table(['Regional','Leads','Em aberto','Potencial em aberto'],regions.filter(v=>region===all||v===region).map(v=>{const b=subset(a,'region',v),o=b.filter(active);return [v,b.length,o.length,money(total(o))]})))}
+function breakdown(labels,k){return table(['Grupo','Distribuídos','Em aberto','Ganhos','Perdidos','Conversão','Potencial em aberto'],labels.map(v=>{const a=subset(rows,k,v),o=a.filter(active);return [v,a.length,o.length,wins(a),a.length-o.length-wins(a),pct(wins(a),a.length),money(total(o))]}))}
+function conversion(){return panel('Resultados por canal',breakdown(channels,'channel')+'<p class="notice">Conversão = vendas concluídas ÷ oportunidades distribuídas.</p>')+'<div class="grid">'+panel('Etapas da carteira',bars(stages,rows,r=>r.stage))+'</div>'}
+function recommendations(){return panel('Próximos contatos sugeridos',rows.filter(active).sort(byUrgency).slice(0,7).map(r=>'<div class="listrow"><div>'+leadLink(r)+'<small>'+suggestion(r)+'</small></div><small>'+r.days+' dias</small></div>').join(''))}
+function support(){return panel('Roteiros de conversa',[['Primeira abordagem','O que motivou sua busca e qual prazo você tem em mente?','Confirme o objetivo do cliente e combine o próximo contato.'],['Cliente em dúvida sobre a parcela','Qual faixa mensal fica confortável para você?','Registre o limite informado e revise as opções compatíveis.'],['Proposta sem retorno','Conseguiu avaliar a proposta? Ficou algum ponto em aberto?','Revise as dúvidas e pergunte quando faz sentido retomar.']].map(([a,b,c])=>'<details><summary>'+a+'</summary><p>“'+b+'”</p><p>'+c+'</p></details>').join(''))}
+function management(){return panel('Carteira por gerente',breakdown(managers,'gn'))+'<div class="grid">'+panel('Pendências de alta prioridade',bars(managers,rows.filter(filters.high),r=>r.gn))+'</div>'}
+const views={workbench,overview,tasks:taskList,analysis,conversion,recommendations,leads:central,partners:()=>panel('Resultados por parceiro',breakdown(partners,'partner')),support,management};
+function render(){const pos=$('view').querySelector('.queueitems')?.scrollTop||0;const meta=pages[page];$('title').textContent=meta[0];$('intro').textContent=meta[1];$('nav').innerHTML=Object.entries(navGroups).map(([group,keys])=>'<h2>'+group+'</h2>'+keys.map(k=>'<button data-page="'+k+'" '+(k===page?'aria-current="page"':'')+'>'+pages[k][0]+'</button>').join('')).join('');$('view').innerHTML=views[page]();if(page==='leads')leadResults();if(page==='workbench'){const q=document.querySelector('.queueitems');if(q)q.scrollTop=pos;$('feedback').textContent=feedback}else $('feedback').textContent=''}
+function resetFilters(){channel=stage=prio=all;query='';scope='all'}
+function showLead(id){const r=rows.find(x=>x.id===id);$('detail').innerHTML='<h2 id="detailTitle">'+r.name+'</h2><p>'+r.id+' · '+r.channel+'</p><dl>'+Object.entries({'Origem':r.partner,'Gerente':r.gn,'Regional':r.region,'Entrada':date(r.age),'Última interação':r.stage===stages[0]&&!r.touched?'Sem registro':date(r.days),'Valor':money(r.value),'Prioridade':priority(r)}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+select('newStage','Etapa da oportunidade',stages,r.stage)+'<p class="notice">O registro de interação usa a data da demonstração e fica salvo neste navegador.</p><div class="actions">'+action('Registrar interação','data-save="'+id+'"')+action('Fechar','id="close"')+'</div>';$('detail').showModal()}
+function exportCSV(){const a=filtered(),lines=[['ID','Cliente fictício','Canal','PV','GN','Regional','Etapa','Prioridade','Valor (BRL)'],...a.map(r=>[r.id,r.name,r.channel,r.partner,r.gn,r.region,r.stage,priority(r),r.value])];const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='guia-carteira-ficticia.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page){resetFilters();page=d.page;$('nav').classList.remove('open');$('mobileNav').setAttribute('aria-expanded','false');render();window.scrollTo(0,0)}
+ else if(d.scope){const c=channel;resetFilters();channel=c;scope=d.scope;if(scope==='high'){prio='Alta';scope='all'}if(scope==='won'){stage=stages[3];scope='all'}page='leads';render()}
+ else if(d.lead)showLead(d.lead);
+ else if(d.save){const r=rows.find(x=>x.id===d.save);r.stage=$('newStage').value;r.days=0;r.touched=true;r.done=true;feedback='Retorno de '+r.name+' registrado. A fila foi atualizada.';selected='';persist(r);$('detail').close();render()}
+ else if(b.id==='close')$('detail').close();
+ else if(b.id==='clear'){resetFilters();render()}
+ else if(b.id==='export')exportCSV();
+ else if(b.id==='mobileNav')b.setAttribute('aria-expanded',String($('nav').classList.toggle('open')))
+});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.done){const r=rows.find(x=>x.id===el.dataset.done);r.done=el.checked;persist(r);render();return}
+ switch(el.id){case 'channel':channel=el.value;break;case 'region':region=el.value;break;case 'gn':gn=el.value;break;case 'stage':stage=el.value;scope='all';break;case 'prio':prio=el.value;break;default:return}render()});
+document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;leadResults()}});
+const playbook={
+ first:{title:'Fazer o primeiro contato',reason:'O interesse já foi registrado e a primeira conversa ainda está pendente.',msg:(n,r)=>'Oi, '+n+'! Vi seu interesse em consórcio pelo canal '+r.channel+'. Qual bem você tem em mente e quando pretende adquiri-lo?'},
+ budget:{title:'Revisar a faixa de parcela',reason:'A última conversa apontou uma dúvida sobre o orçamento. Confirmar uma faixa confortável dá direção à simulação.',msg:n=>'Oi, '+n+'! Podemos retomar a simulação? Qual faixa de parcela mensal ficaria confortável para você? Com isso preparo uma alternativa para conversarmos.'},
+ proposal:{title:'Retomar a proposta enviada',reason:'O cliente já recebeu a proposta. Identificar a dúvida que ficou em aberto ajuda a definir o próximo passo.',msg:n=>'Oi, '+n+'! Conseguiu avaliar a proposta de consórcio que conversamos? Ficou alguma dúvida sobre o prazo ou as parcelas? Podemos revisar juntos.'},
+ timing:{title:'Alinhar o prazo de compra',reason:'O prazo de aquisição apareceu na conversa. Vale confirmar se o plano do cliente continua o mesmo.',msg:n=>'Oi, '+n+'! Você comentou sobre o prazo para adquirir o bem. Essa previsão continua a mesma? Podemos ajustar a simulação ao seu planejamento.'},
+ discovery:{title:'Confirmar o objetivo da compra',reason:'A oportunidade está em atendimento e ainda falta detalhar o objetivo para preparar uma proposta.',msg:n=>'Oi, '+n+'! Para avançarmos na simulação, qual bem você pretende adquirir e qual valor tem em mente?'}
+};
+const notes=['Orçamento em avaliação','Prazo de compra em avaliação','Objetivo a detalhar'];
+function context(r){return r.stage===stages[0]?'Primeira abordagem pendente':notes[(Number(r.id.slice(-3))+1)%3]}
+const examples=[
+ [0,0,'none','first'],[0,4,'none','first'],[0,26,'none','first'],
+ [1,2,'budget','budget'],[1,12,'budget','budget'],[1,29,'budget','budget'],
+ [2,4,'budget','budget'],[2,13,'budget','budget'],[2,36,'budget','budget'],
+ [1,1,'timing','timing'],[1,14,'timing','timing'],[1,34,'timing','timing'],
+ [1,2,'goal','discovery'],[1,15,'goal','discovery'],[1,39,'goal','discovery'],
+ [2,2,'goal','proposal'],[2,16,'goal','proposal'],[2,35,'goal','proposal'],
+ [2,2,'timing','timing'],[2,20,'timing','timing'],[2,36,'timing','timing']
+];
+// Classificação por três vizinhos mais próximos, com votos ponderados pela distância.
+function recommend(r){
+ const stageIndex=stages.indexOf(r.stage), signal=['budget','timing','goal'][notes.indexOf(context(r))]||'none';
+ const nearest=examples.map(([s,d,c,a])=>({a,dist:Math.hypot(3*(s-stageIndex),2.5*(c!==signal),(d-r.days)/40)})).sort((a,b)=>a.dist-b.dist).slice(0,3);
+ const votes={};for(const n of nearest)votes[n.a]=(votes[n.a]||0)+1/(.1+n.dist);
+ return playbook[Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0]];
+}
+function queue(){return rows.filter(r=>active(r)&&!r.touched).sort((a,b)=>b.days-a.days||b.value-a.value)}
+let selected='',feedback='';
+function workbench(){
+ const list=queue(),r=list.find(x=>x.id===selected)||list[0];if(!r)return panel('Fila concluída','Todos os contatos da demonstração foram registrados.');
+ selected=r.id;const rec=recommend(r);
+ return '<div class="work"><section class="queue"><div class="queuehead"><strong>Fila de atuação</strong><span>'+list.length+'</span></div><small>Maior tempo sem interação primeiro</small><div class="queueitems">'+list.map(x=>'<button data-pick="'+x.id+'" class="person '+(x===r?'chosen':'')+'"><span class="avatar">'+x.name.split(' ').map(y=>y[0]).filter((_,i)=>i!==1).join('')+'</span><span><b>'+x.name+'</b><small>'+x.stage+'</small></span><em>'+x.days+' d</em></button>').join('')+'</div></section><section class="decision"><div class="decisionhead"><div class="eyebrow">OPORTUNIDADE EM FOCO</div><h2>'+r.name+'</h2><p>'+r.id+' · '+r.partner+' · '+money(r.value)+'</p></div><div class="brief"><div class="eyebrow">✦ &nbsp; PRÓXIMA MELHOR AÇÃO</div><h3>'+rec.title+'</h3><p>'+rec.reason+'</p><div class="signals"><span>'+r.stage+'</span><span>'+r.days+' dias sem interação</span><span>'+context(r)+'</span></div></div><div class="foot"><button class="wa" id="prepare">Preparar WhatsApp ↗</button><button class="action" id="record">Registrar retorno</button></div><details class="explain"><summary>Como o GuIA escolheu essa ação?</summary><p>O modelo local compara etapa, dias sem interação e contexto com casos fictícios rotulados. Os três casos mais próximos votam na ação, com mais peso para os mais semelhantes. A mensagem usa um roteiro editável específico para a ação escolhida.</p></details></section></div>';
+}
+function compose(r){
+ const d=$('detail'),rec=recommend(r);d.innerHTML='<div class="eyebrow">CONTATO COMERCIAL</div><h2 id="detailTitle">Preparar WhatsApp</h2><p>'+r.name+' · '+rec.title+'</p><label for="draft">Mensagem sugerida</label><textarea id="draft" rows="5"></textarea><label for="phone">Telefone para teste (opcional, com código do país)</label><input type="tel" id="phone" placeholder="DDI + DDD + número"><p class="notice">O botão abre o WhatsApp com a mensagem já preenchida. Sem número, você escolhe o contato no WhatsApp. Revise e confirme o envio por lá.</p><div class="actions"><a class="wa" id="launch" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>'+action('Voltar','id="close"')+'</div><span id="error" role="status"></span>';$('draft').value=rec.msg(r.name.split(' ')[0],r);
+ function sync(){const raw=$('phone').value.trim(),num=raw.replace(/[+()\s-]/g,''),msg=$('draft').value.trim();let err='';if(!msg)err='Digite uma mensagem para continuar.';else if(raw&&!/^[1-9]\d{7,14}$/.test(num))err='Revise o telefone e inclua o código do país.';const link=$('launch');if(err)link.removeAttribute('href');else link.href='https://wa.me/'+num+'?text='+encodeURIComponent(msg);link.setAttribute('aria-disabled',String(!!err));$('error').textContent=err}
+ $('draft').oninput=$('phone').oninput=sync;sync();d.showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pick){selected=b.dataset.pick;feedback='';render()}if(b.id==='prepare')compose(rows.find(r=>r.id===selected));if(b.id==='record')showLead(selected)});
+
+
+const navGroups={'Operação':['overview','workbench','tasks','leads'],'Inteligência comercial':['recommendations','assistant','support'],'Gestão':['analysis','conversion','partners','management']};
+let question='',owner=managers[0];
+function askAnswer(q){
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const t=norm(q),who=managers.find(v=>t.includes(norm(v))),pv=partners.find(v=>t.includes(norm(v))),chan=channels.find(v=>t.includes(norm(v)));
+ const pool=rows.filter(r=>(!who||r.gn===who)&&(!pv||r.partner===pv)&&(!chan||r.channel===chan));
+ let a=pool.filter(active),msg='';
+ if(/conver|venda|ganh/.test(t)){a=pool.filter(filters.won);msg=wins(pool)+' vendas em '+pool.length+' oportunidades distribuídas. Conversão de '+pct(a.length,pool.length)+'.'}
+ else if(/parad|prior|retom|acion/.test(t)){a=a.filter(filters.high).sort(byUrgency);msg=a.length+' oportunidades estão há pelo menos 14 dias sem interação.'}
+ else if(/potencial|valor|aberto/.test(t)){msg='O potencial em aberto é de '+money(total(a))+' em '+a.length+' oportunidades.'}
+ else return '<p>Consulte prioridade, potencial em aberto ou conversão. Você também pode incluir o nome de um gerente, parceiro ou canal.</p>';
+ return '<strong>'+msg+'</strong>'+a.slice(0,4).map(r=>'<div class="logrow">'+leadLink(r)+' · '+r.gn+' · '+r.stage+'</div>').join('');
+}
+function assistantView(){return panel('Consultar a carteira','<form id="askForm"><label for="askInput">Sua pergunta</label><div class="actions"><input id="askInput" value="'+escapeHtml(question)+'" required placeholder="Qual é o potencial em aberto do GN Jade?"><button class="wa">Consultar</button></div></form><div class="quick">'+['Quem devo priorizar?','Qual o potencial em aberto do GN Jade?','Qual a conversão da Loja do Parceiro?'].map((v,i)=>action(v,'data-ask="'+i+'"')).join('')+'</div>'+(question?'<div class="answer" aria-live="polite">'+askAnswer(question)+'</div>':''))}
+function fullManagement(){const a=rows.filter(r=>r.gn===owner&&active(r)).sort(byUrgency);return management()+'<section class="panel handoff"><h2>Encaminhamento ao gerente</h2>'+select('managerSel','Gerente de negócios',managers,owner)+'<p class="answer">'+escapeHtml('Olá, '+owner+'! Sua carteira tem '+a.length+' oportunidades em aberto. '+(a.length?'Comece por '+a[0].name+', há '+a[0].days+' dias sem interação. Próxima ação sugerida: '+recommend(a[0]).title+'.':''))+'</p></section>'}
+function fullConversion(){return conversion()+'<div class="grid">'+panel('Conversão por gerente',breakdown(managers,'gn'))+'</div>'}
+function fullRec(){return panel('Ações recomendadas',queue().slice(0,8).map(r=>'<div class="listrow"><div><b>'+r.name+'</b><small>'+recommend(r).title+' · '+r.days+' dias sem interação</small></div>'+action('Abrir na mesa','data-focus="'+r.id+'"')+'</div>').join(''))}
+Object.assign(views,{assistant:assistantView,management:fullManagement,conversion:fullConversion,recommendations:fullRec});
+document.addEventListener('submit',e=>{if(e.target.id==='askForm'){e.preventDefault();question=$('askInput').value.trim();render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-ask')){question=b.textContent;render()}if(b.dataset.focus){page='workbench';selected=b.dataset.focus;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='managerSel'){owner=e.target.value;render();$('managerSel').scrollIntoView({block:'nearest'})}});
+
+render();
+</script></body></html>
